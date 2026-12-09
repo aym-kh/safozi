@@ -1,132 +1,14 @@
 ---
-interface Props {
-	locale: "en" | "fr";
-}
+import type { Locale } from "../types";
+import { getHeroCopy, getHeroSteps } from "../const";
 
-interface HeroStep {
-	id: string;
-	label: string;
-	text: string;
-	imageFile: string;
-	imageAlt: string;
-	imageSrc: string | null;
-	orderLabel: string;
-	orderHref: string;
-	moreHref: string;
+interface Props {
+	locale: Locale;
 }
 
 const { locale } = Astro.props;
-const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
-const copy =
-	locale === "fr"
-		? {
-				eyebrow: "SAFOZi · Concept non officiel",
-				headline: "Une infrastructure cloud solide.",
-				description:
-					"Cloud, Kubernetes et infrastructures managées, pensées pour les équipes en Tunisie et ailleurs.",
-				plans: "Découvrir les offres",
-				concept: "Découvrir le concept",
-				imagePlaceholder: "Emplacement image",
-				tablist: "Capacités d’infrastructure",
-				play: "Lancer le défilement automatique",
-				pause: "Mettre en pause le défilement automatique",
-				learnMore: "Savoir plus",
-			}
-		: {
-				eyebrow: "SAFOZi · Unofficial concept",
-				headline: "Rock-solid cloud infrastructure.",
-				description:
-					"Cloud, Kubernetes, and managed infrastructure for teams in Tunisia and beyond.",
-				plans: "Explore plans",
-				concept: "Explore the concept",
-				imagePlaceholder: "Image slot",
-				tablist: "Infrastructure capabilities",
-				play: "Play automatic slideshow",
-				pause: "Pause automatic slideshow",
-				learnMore: "Learn more",
-			};
-
-const steps: HeroStep[] = [
-	{
-		id: "cloud-k8s",
-		label: "Cloud & K8s",
-		text: t(
-			"managed for modern workloads",
-			"managé pour les charges modernes",
-		),
-		imageFile: "hero/cloud-k8s.webp",
-		imageAlt: t(
-			"Cloud and Kubernetes infrastructure preview",
-			"Aperçu de l’infrastructure Cloud et Kubernetes",
-		),
-		imageSrc: null,
-		orderLabel: t("Order Cloud","Commander Cloud"),
-		orderHref: "https://secure.safozi.com/",
-		moreHref: "https://safozi.com",
-	},
-	{
-		id: "vps-bare-metal",
-		label: "VPS",
-		text: t(
-			"& bare metal, sized for you",
-			"et serveurs dédiés, à votre échelle",
-		),
-		imageFile: "hero/vps-bare-metal.webp",
-		imageAlt: t(
-			"VPS and bare metal infrastructure preview",
-			"Aperçu de l’infrastructure VPS et serveurs dédiés",
-		),
-		imageSrc: null,
-		orderLabel: t("Order a VPS","Commander un VPS"),
-		orderHref: "https://secure.safozi.com/",
-		moreHref: "https://safozi.com",
-	},
-	{
-		id: "draas-backup",
-		label: "DRaaS",
-		text: t("backup and recovery", "sauvegarde et reprise"),
-		imageFile: "hero/draas-backup.webp",
-		imageAlt: t(
-			"Disaster recovery and backup preview",
-			"Aperçu des solutions de reprise et sauvegarde",
-		),
-		imageSrc: null,
-		orderLabel: t("Protect my data","Protéger mes données"),
-		orderHref: "https://secure.safozi.com/",
-		moreHref: "https://safozi.com",
-	},
-	{
-		id: "local-datacenters",
-		label: "Local DC",
-		text: t("with regional reach", "à portée régionale"),
-		imageFile: "hero/local-datacenters.webp",
-		imageAlt: t(
-			"Local datacenter infrastructure preview",
-			"Aperçu de l’infrastructure des datacenters locaux",
-		),
-		imageSrc: null,
-		orderLabel: t("Visit our datacenters","Voir nos datacenters"),
-		orderHref: "https://safozi.com",
-		moreHref: "https://safozi.com",
-	},
-	{
-		id: "support-247",
-		label: "24/7",
-		text: t(
-			"expert monitoring and response",
-			"suivi et intervention d’experts",
-		),
-		imageFile: "hero/support-247.webp",
-		imageAlt: t(
-			"Infrastructure monitoring and support preview",
-			"Aperçu du suivi et du support infrastructure",
-		),
-		imageSrc: null,
-		orderLabel: t("Contact support","Contacter le support"),
-		orderHref: "https://safozi.com",
-		moreHref: "https://safozi.com",
-	},
-];
+const copy = getHeroCopy(locale);
+const steps = getHeroSteps(locale);
 ---
 
 <section
@@ -419,14 +301,20 @@ const steps: HeroStep[] = [
 		visibility: hidden;
 		opacity: 0;
 		transform: translateY(0.5rem);
-		transition: opacity 300ms ease, transform 300ms ease, visibility 0s linear 300ms;
+		transition:
+			opacity 300ms ease,
+			transform 300ms ease,
+			visibility 0s linear 300ms;
 	}
 
 	.hero-col[data-active] .hero-cta {
 		visibility: visible;
 		opacity: 1;
 		transform: none;
-		transition: opacity 300ms ease 250ms, transform 300ms ease 250ms, visibility 0s;
+		transition:
+			opacity 300ms ease 250ms,
+			transform 300ms ease 250ms,
+			visibility 0s;
 	}
 
 	.hero-placeholder-grid {
