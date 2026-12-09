@@ -11,6 +11,8 @@ changelog, then commits, tags, and pushes the release to trigger deployment.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-09
+
 ### Added
 
 - Tailwind CSS v4 integration and an Astro type-check command.
@@ -19,4 +21,3 @@ changelog, then commits, tags, and pushes the release to trigger deployment.
 
 - Netlify build and deploy paths now use Astro's `dist/` output.
 - Replaced starter changelog placeholders and unrelated OptyLab references.
-
