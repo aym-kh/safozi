@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
 	locale: 'en' | 'fr';
@@ -95,5 +96,6 @@ const copy =
 		<main>
 			<slot />
 		</main>
+		<Footer locale={locale} />
 	</body>
 </html>

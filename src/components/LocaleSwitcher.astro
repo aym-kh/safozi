@@ -3,9 +3,10 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 
 interface Props {
 	locale: 'en' | 'fr';
+	placement?: 'down' | 'up';
 }
 
-const { locale } = Astro.props;
+const { locale, placement = 'down' } = Astro.props;
 const currentPath = Astro.url.pathname
 	.replace(/^\/(?:en|fr)(?:\/|$)/, '')
 	.replace(/^\/+|\/+$/g, '');
@@ -29,7 +30,10 @@ const label = locale === 'fr' ? 'Choisir la langue' : 'Choose language';
 		</svg>
 	</summary>
 	<nav
-		class="absolute right-0 top-full z-50 mt-2 w-40 rounded-lg border border-border bg-surface p-1 shadow-xl"
+		class:list={[
+			'absolute right-0 z-50 w-40 rounded-lg border border-border bg-surface p-1 shadow-xl',
+			placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2',
+		]}
 		aria-label={label}
 	>
 		<a

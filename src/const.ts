@@ -114,3 +114,57 @@ export const getHeroSteps = (locale: Locale): HeroStep[] => {
 		},
 	];
 };
+
+export const getFooterCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+
+	return {
+		nav: t("Footer", "Pied de page"),
+		home: t("SAFOZi home", "Accueil SAFOZi"),
+		socialLabel: t("Social links", "Réseaux sociaux"),
+		about: {
+			title: t("About", "À propos"),
+			links: [
+				{ label: t("Company", "Entreprise"), href: "https://safozi.com" },
+				{ label: t("The SAFOZi team", "L’équipe SAFOZi"), href: "https://safozi.com" },
+				{ label: t("Partners", "Partenaires"), href: "https://safozi.com" },
+				{ label: "Blog", href: "blog" },
+				{ label: t("Reseller program", "Programme revendeurs"), href: "https://safozi.com" },
+			],
+		},
+		resources: {
+			title: t("Resources", "Ressources"),
+			links: [
+				{ label: "FAQ", href: "https://safozi.com" },
+				{ label: t("Payment methods", "Moyens de paiement"), href: "https://safozi.com" },
+				{ label: t("Terms of sale", "Conditions de vente"), href: "https://safozi.com" },
+				{ label: t("Privacy", "Confidentialité"), href: "https://safozi.com" },
+				{ label: t("Platform security", "Sécurité plateforme"), href: "https://safozi.com" },
+			],
+		},
+		contact: {
+			title: "Contact",
+			addressLabel: t("Office", "Bureau"),
+			address: t(
+				"Rue Hedi Nouira, Residence Maya, Apt 6D, Ennasr II, 2037, Ariana, Tunisia",
+				"Rue Hedi Nouira, Residence Maya, Apt 6D, Ennasr II, 2037, Ariana, Tunisie",
+			),
+			phoneLabel: t("Phone", "Téléphone"),
+			phones: ["+216 70 03 66 75", "+216 36 70 07 14"],
+			emailLabel: "Email",
+			emails: [
+				{ label: t("Technical", "Technique"), address: "Support@safozi.com" },
+				{ label: t("Sales", "Commercial"), address: "Sales@safozi.com" },
+			],
+		},
+		socials: [
+			{ name: "LinkedIn", href: "https://www.linkedin.com/" },
+			{ name: "Facebook", href: "https://www.facebook.com/" },
+			{ name: "X", href: "https://x.com/" },
+		],
+		legal: t(
+			"Unofficial concept · safozi.aymkh.tn",
+			"Concept non officiel · safozi.aymkh.tn",
+		),
+	};
+};

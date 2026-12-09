@@ -1,0 +1,131 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { Locale } from '../types';
+import { getFooterCopy } from '../const';
+import LocaleSwitcher from './LocaleSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getFooterCopy(locale);
+const homeHref = getRelativeLocaleUrl(locale);
+const resolveHref = (href: string) =>
+	href.startsWith('http') ? href : getRelativeLocaleUrl(locale, href);
+const columns = [copy.about, copy.resources];
+const linkClass = 'text-sm text-text-secondary transition-colors hover:text-text-primary';
+---
+
+<footer class="border-t border-border bg-canvas" aria-label={copy.nav}>
+	<div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
+		<div class="flex items-center justify-between gap-4">
+			<a href={homeHref} class="w-fit" aria-label={copy.home}>
+				<img src="/logo.webp" alt="SAFOZi" width="144" height="32" class="h-7 w-32 object-contain object-left" />
+			</a>
+
+			<div class="flex items-center gap-1">
+				<LocaleSwitcher locale={locale} placement="up" />
+				<ThemeToggle locale={locale} />
+				<span class="mx-1 h-5 w-px bg-border" aria-hidden="true"></span>
+				<ul class="flex items-center gap-1" aria-label={copy.socialLabel}>
+					{copy.socials.map((social) => (
+						<li>
+							<a
+								href={social.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={social.name}
+								title={social.name}
+								class="inline-flex size-9 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
+							>
+								{social.name === 'LinkedIn' && (
+									<svg viewBox="0 0 24 24" class="size-[1.15rem]" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.82-1.85 3.74-1.85 4 0 4.9 2.55 4.9 5.87v5.48h-4v-4.86c0-1.16-.02-2.65-1.7-2.65-1.7 0-1.96 1.26-1.96 2.57v4.94h-4v-11Z" /></svg>
+								)}
+								{social.name === 'Facebook' && (
+									<svg viewBox="0 0 24 24" class="size-[1.15rem]" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.3 4.4c-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21h3Z" /></svg>
+								)}
+								{social.name === 'X' && (
+									<svg viewBox="0 0 24 24" class="size-[1.05rem]" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z" /></svg>
+								)}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		<div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+			{columns.map((column) => (
+				<nav aria-labelledby={`footer-${column.title}`}>
+					<h2 id={`footer-${column.title}`} class="text-sm font-bold text-brand">{column.title}</h2>
+					<ul class="mt-4 grid gap-2.5">
+						{column.links.map((link) => (
+							<li><a href={resolveHref(link.href)} class={linkClass}>{link.label}</a></li>
+						))}
+					</ul>
+				</nav>
+			))}
+
+			<div class="sm:col-span-2">
+				<h2 class="text-sm font-bold text-brand">{copy.contact.title}</h2>
+				<dl class="mt-4 grid gap-5 text-sm sm:grid-cols-2">
+					<div class="sm:col-span-2">
+						<dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">{copy.contact.addressLabel}</dt>
+						<dd class="mt-1 max-w-md leading-6 text-text-secondary">{copy.contact.address}</dd>
+					</div>
+					<div>
+						<dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">{copy.contact.phoneLabel}</dt>
+						{copy.contact.phones.map((phone) => (
+							<dd class="mt-1 tabular-nums">
+								<a href={`tel:${phone.replace(/\s/g, '')}`} class={linkClass}>{phone}</a>
+							</dd>
+						))}
+					</div>
+					<div>
+						<dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">{copy.contact.emailLabel}</dt>
+						{copy.contact.emails.map((email) => (
+							<dd class="mt-1">
+								<span class="text-text-muted">{email.label}: </span>
+								<a href={`mailto:${email.address}`} class={linkClass}>{email.address}</a>
+							</dd>
+						))}
+					</div>
+				</dl>
+			</div>
+		</div>
+
+		<div class="footer-wordmark pointer-events-none mt-12 select-none" aria-hidden="true">
+			<svg viewBox="0 0 1200 250" class="block w-full overflow-visible" preserveAspectRatio="xMidYMid meet">
+				<text
+					x="0"
+					y="225"
+					textLength="1200"
+					lengthAdjust="spacingAndGlyphs"
+					font-size="300"
+					font-weight="800"
+					font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					vector-effect="non-scaling-stroke"
+				>SAFOZi</text>
+			</svg>
+		</div>
+
+		<div class="flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+			<p>© {new Date().getFullYear()} SAFOZi</p>
+			<p>{copy.legal}</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.footer-wordmark {
+		color: var(--brand-primary);
+		opacity: 0.45;
+		-webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+		mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+	}
+</style>
