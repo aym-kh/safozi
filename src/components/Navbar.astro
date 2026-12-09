@@ -1,0 +1,136 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import LocaleSwitcher from './LocaleSwitcher.astro';
+import MegaMenu from './MegaMenu.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	locale: 'en' | 'fr';
+}
+
+const { locale } = Astro.props;
+const homeHref = getRelativeLocaleUrl(locale);
+const text =
+	locale === 'fr'
+		? {
+				nav: 'Navigation principale',
+				home: 'Accueil SAFOZi',
+				themeToggle: 'Changer de thème',
+				lightTheme: 'Clair',
+				darkTheme: 'Sombre',
+				clientArea: 'Espace client',
+				cta: 'Découvrir les offres',
+				mobileCta: 'Offres',
+				menu: 'Ouvrir le menu',
+			}
+		: {
+				nav: 'Primary navigation',
+				home: 'SAFOZi home',
+				themeToggle: 'Toggle color theme',
+				lightTheme: 'Light',
+				darkTheme: 'Dark',
+				clientArea: 'Client area',
+				cta: 'Explore plans',
+				mobileCta: 'Plans',
+				menu: 'Open menu',
+			};
+
+---
+
+<header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md">
+	<div
+		class="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:px-8 xl:grid-cols-[1fr_auto_1fr]"
+	>
+		<a href={homeHref} class="w-fit" aria-label={text.home}>
+			<img
+				src="/logo.webp"
+				alt="SAFOZi"
+				width="144"
+				height="32"
+				class="h-7 w-32 object-contain object-left xl:h-8 xl:w-36"
+			/>
+		</a>
+
+		<div class="hidden min-w-0 justify-center xl:flex">
+			<MegaMenu locale={locale} variant="desktop" />
+		</div>
+
+		<div class="hidden items-center justify-self-end gap-2 xl:flex">
+			<LocaleSwitcher locale={locale} />
+			<ThemeToggle locale={locale} />
+			<a
+				href="https://secure.safozi.com/clientarea.php"
+				class="whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
+			>
+				{text.clientArea}
+			</a>
+			<a
+				href="https://secure.safozi.com/"
+				class="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover"
+			>
+				{text.cta}
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
+
+		<div class="flex items-center justify-self-end gap-2 xl:hidden">
+			<a
+				href="https://secure.safozi.com/"
+				class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-brand px-3 py-2.5 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover"
+			>
+				<span class="sm:hidden">{text.mobileCta}</span>
+				<span class="hidden sm:inline">{text.cta}</span>
+				<span aria-hidden="true">→</span>
+			</a>
+			<details class="relative">
+				<summary
+					class="navbar-menu-summary flex size-10 cursor-pointer items-center justify-center rounded-md text-text-primary transition-colors hover:bg-subtle"
+					aria-label={text.menu}
+				>
+					<span aria-hidden="true" class="text-xl leading-none">☰</span>
+				</summary>
+				<div
+					class="absolute right-0 top-full z-50 mt-3 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-4 shadow-xl"
+				>
+					<MegaMenu locale={locale} variant="mobile" />
+					<div class="mt-3 flex items-center justify-between border-t border-border pt-3">
+						<LocaleSwitcher locale={locale} />
+						<ThemeToggle locale={locale} />
+					</div>
+					<a
+						href="https://secure.safozi.com/clientarea.php"
+						class="mt-2 block rounded-md px-3 py-2.5 text-sm font-semibold text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
+					>
+						{text.clientArea}
+					</a>
+				</div>
+			</details>
+		</div>
+	</div>
+</header>
+
+<script>
+	document.querySelectorAll<HTMLDetailsElement>('header details').forEach((menu) => {
+		menu.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && menu.open) {
+				menu.open = false;
+				menu.querySelector('summary')?.focus();
+			}
+		});
+		menu.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				menu.open = false;
+			});
+		});
+	});
+</script>
+
+<style>
+	.navbar-menu-summary {
+		list-style: none;
+	}
+
+	.navbar-menu-summary::-webkit-details-marker {
+		display: none;
+	}
+</style>

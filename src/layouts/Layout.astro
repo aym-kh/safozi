@@ -1,36 +1,23 @@
 ---
 import '../styles/global.css';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import Navbar from '../components/Navbar.astro';
 
 interface Props {
 	locale: 'en' | 'fr';
 }
 
 const { locale } = Astro.props;
-const currentPath = Astro.url.pathname
-	.replace(/^\/(?:en|fr)(?:\/|$)/, '')
-	.replace(/^\/+|\/+$/g, '');
-const languageHref = (targetLocale: 'en' | 'fr') =>
-	getRelativeLocaleUrl(targetLocale, currentPath);
 const copy =
 	locale === 'fr'
 		? {
 				title: 'SAFOZi | Concept d’infrastructure cloud',
 				description:
 					'Concept Astro non officiel pour les services cloud et infrastructure de SAFOZi en Tunisie.',
-				language: 'Langue',
-				themeToggle: 'Changer de thème',
-				lightTheme: 'Clair',
-				darkTheme: 'Sombre',
 			}
 		: {
 				title: 'SAFOZi | Cloud Infrastructure Concept',
 				description:
 					'An unofficial Astro concept for SAFOZi cloud and infrastructure services in Tunisia.',
-				language: 'Language',
-				themeToggle: 'Toggle color theme',
-				lightTheme: 'Light',
-				darkTheme: 'Dark',
 			};
 ---
 <!doctype html>
@@ -63,9 +50,8 @@ const copy =
 					root.dataset.theme = theme;
 					document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
 						button.setAttribute('aria-pressed', String(theme === 'dark'));
-						const label = button.querySelector('[data-theme-label]');
 						const themeLabel = button.getAttribute(`data-label-${theme}`);
-						if (label && themeLabel) label.textContent = themeLabel;
+						if (themeLabel) button.setAttribute('aria-label', themeLabel);
 					});
 				};
 
@@ -105,58 +91,7 @@ const copy =
 		</script>
 	</head>
 	<body class="min-h-screen bg-canvas font-sans text-text-primary antialiased">
-		<header class="border-b border-border bg-surface">
-			<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-				<a
-					href={getRelativeLocaleUrl(locale)}
-					class="font-bold tracking-tight text-text-primary no-underline"
-				>
-					SAFOZi
-				</a>
-				<div class="flex items-center gap-3">
-					<nav class="flex items-center gap-1" aria-label={copy.language}>
-						<a
-							href={languageHref('en')}
-							lang="en"
-							aria-current={locale === 'en' ? 'page' : undefined}
-							class:list={[
-								'rounded px-2 py-1 text-sm font-semibold transition-colors',
-								locale === 'en'
-									? 'bg-subtle text-text-primary'
-									: 'text-text-secondary hover:text-text-primary',
-							]}
-						>
-							EN
-						</a>
-						<a
-							href={languageHref('fr')}
-							lang="fr"
-							aria-current={locale === 'fr' ? 'page' : undefined}
-							class:list={[
-								'rounded px-2 py-1 text-sm font-semibold transition-colors',
-								locale === 'fr'
-									? 'bg-subtle text-text-primary'
-									: 'text-text-secondary hover:text-text-primary',
-							]}
-						>
-							FR
-						</a>
-					</nav>
-					<button
-						type="button"
-						data-theme-toggle
-						data-label-light={copy.lightTheme}
-						data-label-dark={copy.darkTheme}
-						aria-label={copy.themeToggle}
-						aria-pressed="false"
-						class="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-subtle"
-					>
-						<span aria-hidden="true">◐</span>
-						<span data-theme-label>{copy.lightTheme}</span>
-					</button>
-				</div>
-			</div>
-		</header>
+		<Navbar locale={locale} />
 		<main>
 			<slot />
 		</main>

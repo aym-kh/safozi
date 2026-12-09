@@ -1,0 +1,51 @@
+---
+interface Props {
+	locale: 'en' | 'fr';
+}
+
+const { locale } = Astro.props;
+const labels =
+	locale === 'fr'
+		? { toDark: 'Activer le thème sombre', toLight: 'Activer le thème clair' }
+		: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' };
+---
+
+<button
+	type="button"
+	data-theme-toggle
+	data-label-light={labels.toDark}
+	data-label-dark={labels.toLight}
+	aria-label={labels.toDark}
+	aria-pressed="false"
+	class="inline-flex size-9 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
+>
+	<svg
+		data-theme-icon="light"
+		aria-hidden="true"
+		viewBox="0 0 24 24"
+		class="size-5"
+		fill="none"
+	>
+		<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+		<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+	</svg>
+	<svg
+		data-theme-icon="dark"
+		aria-hidden="true"
+		viewBox="0 0 24 24"
+		class="size-5"
+		fill="none"
+	>
+		<path d="M20.2 15.1A8.8 8.8 0 0 1 8.9 3.8 9 9 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+</button>
+
+<style>
+	:global(html[data-theme='light']) [data-theme-icon='dark'] {
+		display: none;
+	}
+
+	:global(html[data-theme='dark']) [data-theme-icon='light'] {
+		display: none;
+	}
+</style>
