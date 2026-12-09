@@ -1,31 +1,164 @@
 ---
 import '../styles/global.css';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+interface Props {
+	locale: 'en' | 'fr';
+}
+
+const { locale } = Astro.props;
+const currentPath = Astro.url.pathname
+	.replace(/^\/(?:en|fr)(?:\/|$)/, '')
+	.replace(/^\/+|\/+$/g, '');
+const languageHref = (targetLocale: 'en' | 'fr') =>
+	getRelativeLocaleUrl(targetLocale, currentPath);
+const copy =
+	locale === 'fr'
+		? {
+				title: 'SAFOZi | Concept d’infrastructure cloud',
+				description:
+					'Concept Astro non officiel pour les services cloud et infrastructure de SAFOZi en Tunisie.',
+				language: 'Langue',
+				themeToggle: 'Changer de thème',
+				lightTheme: 'Clair',
+				darkTheme: 'Sombre',
+			}
+		: {
+				title: 'SAFOZi | Cloud Infrastructure Concept',
+				description:
+					'An unofficial Astro concept for SAFOZi cloud and infrastructure services in Tunisia.',
+				language: 'Language',
+				themeToggle: 'Toggle color theme',
+				lightTheme: 'Light',
+				darkTheme: 'Dark',
+			};
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="robots" content="noindex, nofollow" />
-		<meta
-			name="description"
-			content="An unofficial Astro concept for SAFOZi's cloud infrastructure services in Tunisia."
-		/>
+		<meta name="description" content={copy.description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>SAFOZi | Cloud Infrastructure Concept</title>
+		<title>{copy.title}</title>
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+				let savedTheme = null;
+
+				try {
+					const storedTheme = window.localStorage.getItem('theme');
+					if (storedTheme === 'light' || storedTheme === 'dark') {
+						savedTheme = storedTheme;
+					}
+				} catch (error) {
+					console.warn('Could not read the saved theme preference.', error);
+				}
+
+				const applyTheme = (theme) => {
+					root.dataset.theme = theme;
+					document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+						button.setAttribute('aria-pressed', String(theme === 'dark'));
+						const label = button.querySelector('[data-theme-label]');
+						const themeLabel = button.getAttribute(`data-label-${theme}`);
+						if (label && themeLabel) label.textContent = themeLabel;
+					});
+				};
+
+				applyTheme(savedTheme ?? (systemTheme.matches ? 'dark' : 'light'));
+
+				const initializeThemeControls = () => {
+					document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+						button.addEventListener('click', () => {
+							const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+							savedTheme = nextTheme;
+							applyTheme(nextTheme);
+
+							try {
+								window.localStorage.setItem('theme', nextTheme);
+							} catch (error) {
+								console.warn('Could not save the theme preference.', error);
+							}
+						});
+					});
+					applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+				};
+
+				if (document.readyState === 'loading') {
+					document.addEventListener('DOMContentLoaded', initializeThemeControls, {
+						once: true,
+					});
+				} else {
+					initializeThemeControls();
+				}
+
+				systemTheme.addEventListener('change', (event) => {
+					if (savedTheme === null) {
+						applyTheme(event.matches ? 'dark' : 'light');
+					}
+				});
+			})();
+		</script>
 	</head>
-	<body>
-		<slot />
+	<body class="min-h-screen bg-canvas font-sans text-text-primary antialiased">
+		<header class="border-b border-border bg-surface">
+			<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+				<a
+					href={getRelativeLocaleUrl(locale)}
+					class="font-bold tracking-tight text-text-primary no-underline"
+				>
+					SAFOZi
+				</a>
+				<div class="flex items-center gap-3">
+					<nav class="flex items-center gap-1" aria-label={copy.language}>
+						<a
+							href={languageHref('en')}
+							lang="en"
+							aria-current={locale === 'en' ? 'page' : undefined}
+							class:list={[
+								'rounded px-2 py-1 text-sm font-semibold transition-colors',
+								locale === 'en'
+									? 'bg-subtle text-text-primary'
+									: 'text-text-secondary hover:text-text-primary',
+							]}
+						>
+							EN
+						</a>
+						<a
+							href={languageHref('fr')}
+							lang="fr"
+							aria-current={locale === 'fr' ? 'page' : undefined}
+							class:list={[
+								'rounded px-2 py-1 text-sm font-semibold transition-colors',
+								locale === 'fr'
+									? 'bg-subtle text-text-primary'
+									: 'text-text-secondary hover:text-text-primary',
+							]}
+						>
+							FR
+						</a>
+					</nav>
+					<button
+						type="button"
+						data-theme-toggle
+						data-label-light={copy.lightTheme}
+						data-label-dark={copy.darkTheme}
+						aria-label={copy.themeToggle}
+						aria-pressed="false"
+						class="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-subtle"
+					>
+						<span aria-hidden="true">◐</span>
+						<span data-theme-label>{copy.lightTheme}</span>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main>
+			<slot />
+		</main>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
