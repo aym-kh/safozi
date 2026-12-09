@@ -364,3 +364,19 @@ export const getFeaturesCopy = (locale: Locale) => {
 		features,
 	};
 };
+
+export const getWallOfLoveCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+
+	return {
+		eyebrow: t("Wall of love", "Mur d’amour"),
+		heading: t("What our customers say", "Ce que disent nos clients"),
+		description: t(
+			"Real feedback from the teams running their infrastructure on SAFOZi.",
+			"Les retours des équipes qui font tourner leur infrastructure sur SAFOZi.",
+		),
+		embedUrl:
+			"https://embed-v2.testimonial.to/carousel/all/aymkh?id=47117334-0625-4393-bc24-668a41b80f1a",
+		embedScript: "https://testimonial.to/js/widget-embed.js",
+	};
+};

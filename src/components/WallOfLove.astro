@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../types';
+import { getWallOfLoveCopy } from '../const';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getWallOfLoveCopy(locale);
+---
+
+<section
+	aria-labelledby="wall-of-love-heading"
+	class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8 lg:pb-32"
+>
+	<div class="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-12">
+		<div>
+			<p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+				{copy.eyebrow}
+			</p>
+			<h2 id="wall-of-love-heading" class="mt-3 text-3xl font-bold leading-tight tracking-tight text-text-primary sm:text-4xl">
+				{copy.heading}
+			</h2>
+		</div>
+		<p class="max-w-lg text-base leading-7 text-text-secondary lg:justify-self-end">
+			{copy.description}
+		</p>
+	</div>
+
+	<!-- Testimonial.to embed: the widget script swaps this div for a self-resizing iframe -->
+	<div class="mt-10 min-h-96 rounded-xl border border-border bg-surface p-2 sm:mt-12 sm:p-4">
+		<div class="testimonial-to-embed" data-url={copy.embedUrl} data-resize="true"></div>
+	</div>
+</section>
+
+<script is:inline async src="https://testimonial.to/js/widget-embed.js"></script>
