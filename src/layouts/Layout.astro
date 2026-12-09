@@ -50,9 +50,8 @@ const copy =
 					root.dataset.theme = theme;
 					document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
 						button.setAttribute('aria-pressed', String(theme === 'dark'));
-						const label = button.querySelector('[data-theme-label]');
 						const themeLabel = button.getAttribute(`data-label-${theme}`);
-						if (label && themeLabel) label.textContent = themeLabel;
+						if (themeLabel) button.setAttribute('aria-label', themeLabel);
 					});
 				};
 
