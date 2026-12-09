@@ -271,7 +271,7 @@ export const getFeaturesCopy = (locale: Locale) => {
 			ctas: [{ label: t("Explore plans", "Découvrir les offres"), href: shop, primary: true }],
 			imageAlt: t("Cloud platform preview", "Aperçu de la plateforme cloud"),
 			imageFile: "features/platform.webp",
-			imageSrc: null,
+			imageSrc: "/features/platform.webp",
 		},
 		{
 			id: "redundancy",
@@ -291,7 +291,7 @@ export const getFeaturesCopy = (locale: Locale) => {
 			ctas: [],
 			imageAlt: t("Redundant infrastructure diagram", "Schéma de l’infrastructure redondante"),
 			imageFile: "features/redundancy.webp",
-			imageSrc: null,
+			imageSrc: "/features/redundancy.webp",
 		},
 		{
 			id: "datacenters",
@@ -309,7 +309,7 @@ export const getFeaturesCopy = (locale: Locale) => {
 			ctas: [{ label: t("Choose a location", "Choisir un emplacement"), href: shop }],
 			imageAlt: t("World map of SAFOZi datacenters", "Carte mondiale des datacenters SAFOZi"),
 			imageFile: "features/datacenters.webp",
-			imageSrc: null,
+			imageSrc: "/features/datacenters.webp",
 		},
 		{
 			id: "marketplace",
@@ -329,7 +329,7 @@ export const getFeaturesCopy = (locale: Locale) => {
 			ctas: [{ label: t("Visit our marketplace", "Visiter notre marketplace"), href: shop }],
 			imageAlt: t("Application marketplace preview", "Aperçu de la marketplace d’applications"),
 			imageFile: "features/marketplace.webp",
-			imageSrc: null,
+			imageSrc: "/features/marketplace.webp",
 		},
 		{
 			id: "draas-migration",
@@ -349,8 +349,8 @@ export const getFeaturesCopy = (locale: Locale) => {
 				{ label: "DRaaS", href: site, primary: true },
 			],
 			imageAlt: t("Migration and disaster recovery preview", "Aperçu de la migration et de la reprise après sinistre"),
-			imageFile: "features/draas-migration.webp",
-			imageSrc: null,
+			imageFile: "features/draas_migration.webp",
+			imageSrc: "/features/draas_migration.webp",
 		},
 	];
 
