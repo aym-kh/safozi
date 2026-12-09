@@ -14,7 +14,10 @@
     "release": "node scripts/release.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "@contentful/rich-text-html-renderer": "^17.2.3",
+    "@contentful/rich-text-types": "^17.2.7",
+    "astro": "^7.4.14",
+    "contentful": "^11.12.10"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
