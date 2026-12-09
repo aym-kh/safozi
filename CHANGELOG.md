@@ -11,6 +11,10 @@ changelog, then commits, tags, and pushes the release to trigger deployment.
 
 ## [Unreleased]
 
+### Fixed
+
+- Contentful adapter now asks the space which locales it has and picks the matching one.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added
