@@ -410,3 +410,45 @@ export const getBlogCopy = (locale: Locale) => {
 
 export const formatPostDate = (iso: string, locale: Locale) =>
 	new Intl.DateTimeFormat(locale === "fr" ? "fr-TN" : "en-GB", { dateStyle: "long" }).format(new Date(iso));
+
+/** Cal.com booking configuration (event: aymkh/intro). */
+export const CAL = {
+	origin: "https://app.cal.com",
+	namespace: "intro",
+	link: "aymkh/intro",
+	config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+} as const;
+
+export const getCtaCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+
+	return {
+		heading: t("Looking for a custom solution?", "Vous cherchez une solution personnalisée ?"),
+		description: t(
+			"Our engineers can propose the best tailored solutions on the market, whether you are a small or a large business.",
+			"Nos techniciens peuvent vous proposer les meilleures solutions personnalisées du marché, que vous soyez une petite ou une grande entreprise.",
+		),
+		book: t("Book a consultation", "Réserver un échange"),
+		contact: t("Contact SAFOZI", "Contacter SAFOZI"),
+	};
+};
+
+export const getContactCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+
+	return {
+		metaTitle: t("Contact | SAFOZI", "Contact | SAFOZI"),
+		eyebrow: "Contact",
+		heading: t("Talk to our engineers", "Parlez à nos ingénieurs"),
+		description: t(
+			"Pick a time that suits you and we will walk through your project, from a single VPS to a full Kubernetes platform.",
+			"Choisissez un créneau qui vous convient et nous étudierons votre projet, d’un simple VPS à une plateforme Kubernetes complète.",
+		),
+		bookingTitle: t("Book a consultation", "Réserver un échange"),
+		bookingFallback: t(
+			"The booking calendar needs JavaScript. You can also email us directly.",
+			"Le calendrier de réservation nécessite JavaScript. Vous pouvez aussi nous écrire directement.",
+		),
+		detailsTitle: t("Reach us directly", "Nous joindre directement"),
+	};
+};
