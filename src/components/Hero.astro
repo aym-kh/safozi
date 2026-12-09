@@ -1,0 +1,478 @@
+---
+interface Props {
+	locale: "en" | "fr";
+}
+
+interface HeroStep {
+	id: string;
+	label: string;
+	text: string;
+	imageFile: string;
+	imageAlt: string;
+	imageSrc: string | null;
+	orderLabel: string;
+	orderHref: string;
+	moreHref: string;
+}
+
+const { locale } = Astro.props;
+const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+const copy =
+	locale === "fr"
+		? {
+				eyebrow: "SAFOZi · Concept non officiel",
+				headline: "Une infrastructure cloud solide.",
+				description:
+					"Cloud, Kubernetes et infrastructures managées, pensées pour les équipes en Tunisie et ailleurs.",
+				plans: "Découvrir les offres",
+				concept: "Découvrir le concept",
+				imagePlaceholder: "Emplacement image",
+				tablist: "Capacités d’infrastructure",
+				play: "Lancer le défilement automatique",
+				pause: "Mettre en pause le défilement automatique",
+				learnMore: "Savoir plus",
+			}
+		: {
+				eyebrow: "SAFOZi · Unofficial concept",
+				headline: "Rock-solid cloud infrastructure.",
+				description:
+					"Cloud, Kubernetes, and managed infrastructure for teams in Tunisia and beyond.",
+				plans: "Explore plans",
+				concept: "Explore the concept",
+				imagePlaceholder: "Image slot",
+				tablist: "Infrastructure capabilities",
+				play: "Play automatic slideshow",
+				pause: "Pause automatic slideshow",
+				learnMore: "Learn more",
+			};
+
+const steps: HeroStep[] = [
+	{
+		id: "cloud-k8s",
+		label: "Cloud & K8s",
+		text: t(
+			"managed for modern workloads",
+			"managé pour les charges modernes",
+		),
+		imageFile: "hero/cloud-k8s.webp",
+		imageAlt: t(
+			"Cloud and Kubernetes infrastructure preview",
+			"Aperçu de l’infrastructure Cloud et Kubernetes",
+		),
+		imageSrc: null,
+		orderLabel: t("Order Cloud","Commander Cloud"),
+		orderHref: "https://secure.safozi.com/",
+		moreHref: "https://safozi.com",
+	},
+	{
+		id: "vps-bare-metal",
+		label: "VPS",
+		text: t(
+			"& bare metal, sized for you",
+			"et serveurs dédiés, à votre échelle",
+		),
+		imageFile: "hero/vps-bare-metal.webp",
+		imageAlt: t(
+			"VPS and bare metal infrastructure preview",
+			"Aperçu de l’infrastructure VPS et serveurs dédiés",
+		),
+		imageSrc: null,
+		orderLabel: t("Order a VPS","Commander un VPS"),
+		orderHref: "https://secure.safozi.com/",
+		moreHref: "https://safozi.com",
+	},
+	{
+		id: "draas-backup",
+		label: "DRaaS",
+		text: t("backup and recovery", "sauvegarde et reprise"),
+		imageFile: "hero/draas-backup.webp",
+		imageAlt: t(
+			"Disaster recovery and backup preview",
+			"Aperçu des solutions de reprise et sauvegarde",
+		),
+		imageSrc: null,
+		orderLabel: t("Protect my data","Protéger mes données"),
+		orderHref: "https://secure.safozi.com/",
+		moreHref: "https://safozi.com",
+	},
+	{
+		id: "local-datacenters",
+		label: "Local DC",
+		text: t("with regional reach", "à portée régionale"),
+		imageFile: "hero/local-datacenters.webp",
+		imageAlt: t(
+			"Local datacenter infrastructure preview",
+			"Aperçu de l’infrastructure des datacenters locaux",
+		),
+		imageSrc: null,
+		orderLabel: t("Visit our datacenters","Voir nos datacenters"),
+		orderHref: "https://safozi.com",
+		moreHref: "https://safozi.com",
+	},
+	{
+		id: "support-247",
+		label: "24/7",
+		text: t(
+			"expert monitoring and response",
+			"suivi et intervention d’experts",
+		),
+		imageFile: "hero/support-247.webp",
+		imageAlt: t(
+			"Infrastructure monitoring and support preview",
+			"Aperçu du suivi et du support infrastructure",
+		),
+		imageSrc: null,
+		orderLabel: t("Contact support","Contacter le support"),
+		orderHref: "https://safozi.com",
+		moreHref: "https://safozi.com",
+	},
+];
+---
+
+<section
+	id="hero"
+	class="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24"
+>
+	<div class="grid gap-8 lg:grid-cols-[minmax(0,1.85fr)_minmax(18rem,1fr)] lg:items-end lg:gap-12">
+		<div>
+			<p class="text-xs font-bold uppercase tracking-[0.16em] text-brand sm:text-sm">
+				{copy.eyebrow}
+			</p>
+			<h1 class="mt-5 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-text-primary sm:text-5xl lg:text-[3.5rem]">
+				{copy.headline}
+			</h1>
+		</div>
+
+		<div class="max-w-md lg:justify-self-end">
+			<p class="text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
+				{copy.description}
+			</p>
+			<div class="mt-6 flex flex-wrap items-center gap-3">
+				<a
+					href="https://secure.safozi.com/"
+					class="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover"
+				>
+					{copy.plans}
+					<span aria-hidden="true">→</span>
+				</a>
+				<a
+					href="https://safozi.com"
+					class="inline-flex min-h-11 items-center rounded-md border border-border px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-subtle"
+				>
+					{copy.concept}
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="mt-14 sm:mt-16" data-hero-showcase>
+		<div
+			class="flex flex-col overflow-hidden rounded-xl border border-border bg-surface lg:h-112 lg:flex-row"
+			role="tablist"
+			aria-label={copy.tablist}
+			aria-orientation="horizontal"
+		>
+			{steps.map((step, index) => (
+				<div
+					role="presentation"
+					data-hero-col={step.id}
+					data-active={index === 0 ? "" : undefined}
+					class="hero-col relative flex min-w-0 flex-col border-b border-border last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
+				>
+					<button
+						type="button"
+						id={`hero-tab-${step.id}`}
+						role="tab"
+						aria-controls={`hero-panel-${step.id}`}
+						aria-selected={index === 0 ? "true" : "false"}
+						tabindex={index === 0 ? 0 : -1}
+						data-hero-tab={step.id}
+						class="hero-tab flex h-14 w-full shrink-0 items-center gap-3 whitespace-nowrap border-b border-border px-4 text-left text-sm sm:px-5"
+					>
+						<span class="shrink-0 font-mono text-xs text-text-muted">
+							0{index + 1}
+						</span>
+						<span class="min-w-0 truncate">
+							<span class="font-semibold">{step.label}</span>
+							<span class="hero-tab-text ml-1 text-text-secondary">
+								{step.text}
+							</span>
+						</span>
+					</button>
+
+					<div
+						id={`hero-panel-${step.id}`}
+						role="tabpanel"
+						aria-labelledby={`hero-tab-${step.id}`}
+						class="hero-panel relative min-h-0 flex-1 overflow-hidden bg-canvas"
+					>
+						<div class="hero-media absolute inset-y-0 left-0 w-full p-4 sm:p-6 lg:w-208 lg:p-8">
+							{step.imageSrc ? (
+								<img
+									src={step.imageSrc}
+									alt={step.imageAlt}
+									loading={index === 0 ? "eager" : "lazy"}
+									decoding="async"
+									class="size-full rounded-lg border border-border object-cover object-top-left"
+								/>
+							) : (
+								<div
+									class="relative size-full overflow-hidden rounded-lg border border-border bg-infrastructure"
+									role="img"
+									aria-label={step.imageAlt}
+								>
+									<div
+										class="hero-placeholder-grid absolute inset-0"
+										aria-hidden="true"
+									></div>
+									<div class="relative flex size-full flex-col items-center justify-center gap-2 p-4 text-center">
+										<span class="rounded border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200">
+											{copy.imagePlaceholder}
+										</span>
+										<code class="text-[0.7rem] text-brand-highlight">
+											public/{step.imageFile}
+										</code>
+									</div>
+								</div>
+							)}
+						</div>
+
+						<div class="hero-cta absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-border bg-surface p-3 sm:inset-x-6 sm:bottom-6 lg:right-auto lg:w-max lg:max-w-[calc(100%-3rem)] lg:p-3.5">
+							<a
+								href={step.orderHref}
+								class="inline-flex min-h-10 items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-hover"
+							>
+								{step.orderLabel}
+								<span aria-hidden="true">→</span>
+							</a>
+							<a
+								href={step.moreHref}
+								class="text-sm font-semibold text-text-primary underline-offset-4 hover:text-brand hover:underline"
+							>
+								{copy.learnMore}
+							</a>
+						</div>
+					</div>
+				</div>
+			))}
+		</div>
+
+		<div class="mt-4 flex justify-end">
+			<button
+				type="button"
+				data-hero-autoplay
+				aria-pressed="false"
+				aria-label={copy.play}
+				data-label-play={copy.play}
+				data-label-pause={copy.pause}
+				class="inline-flex size-9 items-center justify-center rounded-md border border-border bg-surface text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
+			>
+				<svg
+					class="hero-icon-play size-3.5"
+					viewBox="0 0 16 16"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					<path d="M4 2.5v11l9-5.5z"></path>
+				</svg>
+				<svg
+					class="hero-icon-pause hidden size-3.5"
+					viewBox="0 0 16 16"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					<path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+</section>
+
+<script>
+	const showcase = document.querySelector<HTMLElement>(
+		"[data-hero-showcase]",
+	);
+
+	if (showcase) {
+		const cols = Array.from(
+			showcase.querySelectorAll<HTMLElement>("[data-hero-col]"),
+		);
+		const tabs = cols.map((col) =>
+			col.querySelector<HTMLButtonElement>("[data-hero-tab]")!,
+		);
+		const toggle = showcase.querySelector<HTMLButtonElement>(
+			"[data-hero-autoplay]",
+		);
+		const hoverMode = window.matchMedia(
+			"(min-width: 1024px) and (hover: hover)",
+		);
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		);
+		let current = 0;
+		let timer: number | undefined;
+		let playing = false;
+
+		const activate = (index: number, moveFocus = false) => {
+			current = index;
+			cols.forEach((col, i) => {
+				const active = i === index;
+				if (active) col.setAttribute("data-active", "");
+				else col.removeAttribute("data-active");
+				tabs[i].setAttribute("aria-selected", String(active));
+				tabs[i].tabIndex = active ? 0 : -1;
+			});
+			if (moveFocus) tabs[index].focus();
+		};
+
+		const stop = () => {
+			window.clearInterval(timer);
+			timer = undefined;
+		};
+		const start = () => {
+			stop();
+			if (playing && !reduceMotion.matches) {
+				timer = window.setInterval(
+					() => activate((current + 1) % cols.length),
+					5000,
+				);
+			}
+		};
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener("click", () => activate(index));
+			tab.addEventListener("keydown", (event) => {
+				let next: number | undefined;
+				if (event.key === "ArrowRight" || event.key === "ArrowDown")
+					next = (index + 1) % tabs.length;
+				if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+					next = (index - 1 + tabs.length) % tabs.length;
+				if (event.key === "Home") next = 0;
+				if (event.key === "End") next = tabs.length - 1;
+				if (next !== undefined) {
+					event.preventDefault();
+					activate(next, true);
+				}
+			});
+		});
+
+		cols.forEach((col, index) => {
+			col.addEventListener("mouseenter", () => {
+				if (hoverMode.matches && index !== current) activate(index);
+			});
+		});
+
+		showcase.addEventListener("mouseenter", stop);
+		showcase.addEventListener("mouseleave", start);
+		showcase.addEventListener("focusin", stop);
+		showcase.addEventListener("focusout", start);
+
+		toggle?.addEventListener("click", () => {
+			playing = !playing;
+			toggle.setAttribute("aria-pressed", String(playing));
+			toggle.setAttribute(
+				"aria-label",
+				toggle.getAttribute(
+					playing ? "data-label-pause" : "data-label-play",
+				) ?? "",
+			);
+			toggle
+				.querySelector(".hero-icon-play")
+				?.classList.toggle("hidden", playing);
+			toggle
+				.querySelector(".hero-icon-pause")
+				?.classList.toggle("hidden", !playing);
+			start();
+		});
+	}
+</script>
+
+<style>
+	.hero-tab {
+		color: var(--text-muted);
+		transition: color 200ms ease;
+	}
+
+	.hero-tab:hover,
+	.hero-col[data-active] .hero-tab {
+		color: var(--text-primary);
+	}
+
+	.hero-tab-text {
+		display: none;
+	}
+
+	.hero-col[data-active] .hero-tab-text {
+		display: inline;
+	}
+
+	.hero-media {
+		opacity: 0.35;
+		transition: opacity 400ms ease;
+	}
+
+	.hero-col[data-active] .hero-media {
+		opacity: 1;
+	}
+
+	.hero-cta {
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(0.5rem);
+		transition: opacity 300ms ease, transform 300ms ease, visibility 0s linear 300ms;
+	}
+
+	.hero-col[data-active] .hero-cta {
+		visibility: visible;
+		opacity: 1;
+		transform: none;
+		transition: opacity 300ms ease 250ms, transform 300ms ease 250ms, visibility 0s;
+	}
+
+	.hero-placeholder-grid {
+		background-image:
+			linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+			linear-gradient(
+				90deg,
+				rgba(148, 163, 184, 0.08) 1px,
+				transparent 1px
+			);
+		background-size: 32px 32px;
+	}
+
+	/* Mobile / tablet: accordion, only the active image is shown */
+	@media (max-width: 1023px) {
+		.hero-panel {
+			display: none;
+			height: 15rem;
+		}
+
+		.hero-col[data-active] .hero-panel {
+			display: block;
+		}
+
+		.hero-tab-text {
+			display: inline;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.hero-col {
+			flex: 1 1 0%;
+			transition: flex 500ms cubic-bezier(0.4, 0, 0.2, 1);
+		}
+
+		.hero-col[data-active] {
+			flex: 5 1 0%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-col,
+		.hero-media,
+		.hero-cta,
+		.hero-tab {
+			transition: none;
+		}
+	}
+</style>
