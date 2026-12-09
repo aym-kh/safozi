@@ -1,4 +1,4 @@
-import type { HeroStep, Locale } from "./types";
+import type { HeroStep, Locale, TrustLogo } from "./types";
 
 export const getHeroCopy = (locale: Locale) =>
 	locale === "fr"
@@ -166,5 +166,43 @@ export const getFooterCopy = (locale: Locale) => {
 			"Unofficial concept · safozi.aymkh.tn",
 			"Concept non officiel · safozi.aymkh.tn",
 		),
+	};
+};
+
+export const getTrustCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+
+	// Partners first, then clients. Set `src` once the logo files are in /public/logos.
+	const logos: TrustLogo[] = [
+		{ name: "AFRINIC", src: null },
+		{ name: "Virtuozzo", src: null },
+		{ name: "hosted·ai", src: null },
+		{ name: "INPDP", src: null },
+		{ name: "VMware", src: null },
+		{ name: "Airline Flight Academy", src: null },
+		{ name: "Alwen Print", src: null },
+		{ name: "ati", src: null },
+		{ name: "BACOSPORT", src: null },
+		{ name: "bee", src: null },
+	];
+
+	return {
+		heading: t("Our partners and customers", "Nos partenaires et clients"),
+		logoPlaceholder: t("Logo placeholder", "Logo provisoire"),
+		logos,
+		stat: {
+			prefix: t("Trusted by", "Ils nous font confiance :"),
+			value: "500+",
+			suffix: t("customers (aymkh.tn included)", "clients (aymkh.tn included)"),
+		},
+		testimonial: {
+			quote: t(
+				"Safozi is my go-to for any new project I have.",
+				"Safozi est mon outil de prédilection pour tous mes nouveaux projets.",
+			),
+			author: t("Aymen KHEDHRIYA", "Aymen KHEDHRIYA"),
+			role: t("Lead Dev", "Développeur principal"),
+			company: t("MAAK CORP SUARL", "MAAK CORP SUARL"),
+		},
 	};
 };

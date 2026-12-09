@@ -11,3 +11,10 @@ export interface HeroStep {
 	orderHref: string;
 	moreHref: string;
 }
+
+export interface TrustLogo {
+	name: string;
+	/** Path under /public, e.g. "/logos/afrinic.svg". `null` renders a text placeholder. */
+	src: string | null;
+	href?: string;
+}
