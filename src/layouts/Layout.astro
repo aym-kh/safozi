@@ -5,9 +5,11 @@ import Footer from '../components/Footer.astro';
 
 interface Props {
 	locale: 'en' | 'fr';
+	title?: string;
+	description?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, title, description } = Astro.props;
 const copy =
 	locale === 'fr'
 		? {
@@ -27,11 +29,11 @@ const copy =
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="robots" content="noindex, nofollow" />
-		<meta name="description" content={copy.description} />
+		<meta name="description" content={description ?? copy.description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{copy.title}</title>
+		<title>{title ?? copy.title}</title>
 		<script is:inline>
 			(() => {
 				const root = document.documentElement;
