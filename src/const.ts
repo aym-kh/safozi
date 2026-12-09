@@ -1,4 +1,4 @@
-import type { Feature, HeroStep, Locale, TrustLogo } from "./types";
+import type { BlogCategory, Feature, HeroStep, Locale, TrustLogo } from "./types";
 
 export const getHeroCopy = (locale: Locale) =>
 	locale === "fr"
@@ -380,3 +380,33 @@ export const getWallOfLoveCopy = (locale: Locale) => {
 		embedScript: "https://testimonial.to/js/widget-embed.js",
 	};
 };
+
+export const getBlogCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+
+	const categories: Record<BlogCategory, string> = {
+		cloud: "Cloud",
+		kubernetes: "Kubernetes",
+		draas: "DRaaS",
+		security: t("Security", "Sécurité"),
+		company: t("Company", "Entreprise"),
+	};
+
+	return {
+		eyebrow: "Blog",
+		title: t("SAFOZi Blog", "Blog SAFOZi"),
+		metaTitle: t("Blog | SAFOZi", "Blog | SAFOZi"),
+		description: t(
+			"Engineering notes on cloud, Kubernetes, disaster recovery and security.",
+			"Notes d’ingénierie sur le cloud, Kubernetes, la reprise après sinistre et la sécurité.",
+		),
+		featured: t("Featured", "À la une"),
+		readMore: t("Read article", "Lire l’article"),
+		back: t("All articles", "Tous les articles"),
+		empty: t("No articles yet. Check back soon.", "Aucun article pour le moment. Revenez bientôt."),
+		categories,
+	};
+};
+
+export const formatPostDate = (iso: string, locale: Locale) =>
+	new Intl.DateTimeFormat(locale === "fr" ? "fr-TN" : "en-GB", { dateStyle: "long" }).format(new Date(iso));
