@@ -28,8 +28,26 @@ jobs:
       - name: Check project
         run: npm run check
 
+      - name: Verify Contentful credentials
+        env:
+          CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
+        run: |
+          # Without these the build silently falls back to fixture posts.
+          if [ -z "$CONTENTFUL_SPACE_ID" ] || [ -z "$CONTENTFUL_DELIVERY_TOKEN" ]; then
+            echo "::error::CONTENTFUL_SPACE_ID and CONTENTFUL_DELIVERY_TOKEN must be set as repository secrets."
+            exit 1
+          fi
+
       - name: Build site
         run: npm run build
+        env:
+          CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
+          # Optional, non-secret overrides (repository variables); defaults apply when unset.
+          CONTENTFUL_ENVIRONMENT: ${{ vars.CONTENTFUL_ENVIRONMENT }}
+          CONTENTFUL_LOCALE_EN: ${{ vars.CONTENTFUL_LOCALE_EN }}
+          CONTENTFUL_LOCALE_FR: ${{ vars.CONTENTFUL_LOCALE_FR }}
 
       - name: Deploy to Netlify
         uses: netlify/actions/cli@master
