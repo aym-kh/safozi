@@ -1,0 +1,24 @@
+---
+interface Props {
+	locale: 'en' | 'fr';
+}
+
+const { locale } = Astro.props;
+const labels =
+	locale === 'fr'
+		? { toggle: 'Changer de thème', light: 'Clair', dark: 'Sombre' }
+		: { toggle: 'Toggle color theme', light: 'Light', dark: 'Dark' };
+---
+
+<button
+	type="button"
+	data-theme-toggle
+	data-label-light={labels.light}
+	data-label-dark={labels.dark}
+	aria-label={labels.toggle}
+	aria-pressed="false"
+	class="inline-flex size-9 items-center justify-center gap-2 rounded-md text-sm font-medium text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary sm:w-auto sm:px-2"
+>
+	<span aria-hidden="true">◐</span>
+	<span class="hidden sm:inline" data-theme-label>{labels.light}</span>
+</button>
