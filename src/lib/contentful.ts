@@ -10,10 +10,10 @@ const spaceId: string | undefined = env.CONTENTFUL_SPACE_ID;
 const accessToken: string | undefined = env.CONTENTFUL_DELIVERY_TOKEN;
 const environment: string = env.CONTENTFUL_ENVIRONMENT || "master";
 
-/** Maps the site's route locales to Contentful locale codes. */
-const contentfulLocale: Record<Locale, string> = {
-	en: env.CONTENTFUL_LOCALE_EN || "en",
-	fr: env.CONTENTFUL_LOCALE_FR || "fr",
+/** Optional explicit overrides; otherwise resolved from the space's locales (see resolveLocale). */
+const localeOverride: Record<Locale, string | undefined> = {
+	en: env.CONTENTFUL_LOCALE_EN || undefined,
+	fr: env.CONTENTFUL_LOCALE_FR || undefined,
 };
 
 export const isContentfulConfigured = Boolean(spaceId && accessToken);
@@ -72,6 +72,29 @@ const toPost = (entry: RawEntry, locale: Locale): BlogPost | null => {
 	};
 };
 
+let spaceLocales: Promise<string[]> | undefined;
+
+/**
+ * Maps a site locale ("en" | "fr") to a locale code that exists in the Contentful space.
+ * Order: explicit env override, exact match ("en"), then regional variant ("en-US", "fr-FR").
+ */
+const resolveLocale = async (locale: Locale): Promise<string> => {
+	const override = localeOverride[locale];
+	if (override) return override;
+
+	spaceLocales ??= client!.getLocales().then((res) => res.items.map((item) => item.code));
+	const codes = await spaceLocales;
+	const match =
+		codes.find((code) => code === locale) ??
+		codes.find((code) => code.toLowerCase().startsWith(`${locale}-`));
+	if (!match) {
+		throw new Error(
+			`Contentful space has no "${locale}" locale (found: ${codes.join(", ")}). Add it, or set CONTENTFUL_LOCALE_${locale.toUpperCase()}.`,
+		);
+	}
+	return match;
+};
+
 const cache = new Map<Locale, Promise<BlogPost[]>>();
 
 /** All published posts for a locale, newest first. Falls back to local fixtures without Contentful env vars. */
@@ -83,7 +106,7 @@ export const getPosts = (locale: Locale): Promise<BlogPost[]> => {
 				if (!client) return getFixturePosts(locale);
 				const res = await client.getEntries({
 					content_type: "blogPost",
-					locale: contentfulLocale[locale],
+					locale: await resolveLocale(locale),
 					order: ["-fields.publishedAt"],
 					include: 2,
 				} as never);
