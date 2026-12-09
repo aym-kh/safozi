@@ -11,6 +11,8 @@ changelog, then commits, tags, and pushes the release to trigger deployment.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-09
+
 ### Fixed
 
 - Contentful adapter now asks the space which locales it has and picks the matching one.
@@ -25,3 +27,4 @@ changelog, then commits, tags, and pushes the release to trigger deployment.
 
 - Netlify build and deploy paths now use Astro's `dist/` output.
 - Replaced starter changelog placeholders and unrelated OptyLab references.
+
