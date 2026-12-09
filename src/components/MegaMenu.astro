@@ -1,218 +1,371 @@
 ---
 interface Props {
-	locale: 'en' | 'fr';
-	variant: 'desktop' | 'mobile';
+	locale: "en" | "fr";
+	variant: "desktop" | "mobile";
 }
 
 const { locale, variant } = Astro.props;
-const t = (en: string, fr: string) => (locale === 'fr' ? fr : en);
+const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
 const official = (path: string) => `https://safozi.com/${path}`;
 const homeHref = `/${locale}/`;
 
 const menus = [
 	{
-		id: 'web',
-		label: t('Web solutions', 'Solution Web'),
+		id: "web",
+		label: t("Web solutions", "Solution Web"),
 		groups: [
 			{
-				title: t('Build your website', 'Créez votre site'),
+				title: t("Build your website", "Créez votre site"),
 				links: [
-					{ label: t('Domain names', 'Noms de domaine'), href: official('solution_web/nom-de-domaine/') },
-					{ label: t('Shared hosting', 'Hébergement mutualisé'), href: official('solution_web/hebergement-mutualise/') },
-					{ label: t('WordPress hosting', 'Hébergement WordPress'), href: official('solution_web/hebergement-wordpress/') },
-					{ label: 'Website Builder', href: official('solution_web/website-builder/') },
+					{
+						label: t("Domain names", "Noms de domaine"),
+						href: official("solution_web/nom-de-domaine/"),
+					},
+					{
+						label: t("Shared hosting", "Hébergement mutualisé"),
+						href: official("solution_web/hebergement-mutualise/"),
+					},
+					{
+						label: t("WordPress hosting", "Hébergement WordPress"),
+						href: official("solution_web/hebergement-wordpress/"),
+					},
+					{
+						label: "Website Builder",
+						href: official("solution_web/website-builder/"),
+					},
 				],
 			},
 			{
-				title: t('Performance & control', 'Performance & contrôle'),
+				title: t("Performance & control", "Performance & contrôle"),
 				links: [
-					{ label: 'SAFOZi Cluster Management', href: official('solution_web/safozi-cluster-management/') },
-					{ label: 'DNS Anycast', href: official('solution_web/dns-anycast/') },
-					{ label: 'Adminbolt', href: official('solution_web/licence-adminbolt-safozi/') },
+					{
+						label: "SAFOZi Cluster Management",
+						href: official(
+							"solution_web/safozi-cluster-management/",
+						),
+					},
+					{
+						label: "DNS Anycast",
+						href: official("solution_web/dns-anycast/"),
+					},
+					{
+						label: "Adminbolt",
+						href: official(
+							"solution_web/licence-adminbolt-safozi/",
+						),
+					},
 				],
 			},
 			{
-				title: t('Business email', 'Messagerie professionnelle'),
+				title: t("Business email", "Messagerie professionnelle"),
 				links: [
-					{ label: t('Professional email', 'Email professionnel'), href: official('solution_web/email-professionnel/') },
+					{
+						label: t("Professional email", "Email professionnel"),
+						href: official("solution_web/email-professionnel/"),
+					},
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('SAFOZi Web', 'SAFOZi Web'),
-			title: t('A solid foundation for your online presence', 'Une base solide pour votre présence en ligne'),
-			description: t('Domains, hosting and email, brought together in one place.', 'Domaines, hébergement et messagerie réunis au même endroit.'),
-			action: t('Explore web solutions', 'Explorer les solutions Web'),
-			href: official('solution_web/nom-de-domaine/'),
+			eyebrow: t("SAFOZi Web", "SAFOZi Web"),
+			title: t(
+				"A solid foundation for your online presence",
+				"Une base solide pour votre présence en ligne",
+			),
+			description: t(
+				"Domains, hosting and email, brought together in one place.",
+				"Domaines, hébergement et messagerie réunis au même endroit.",
+			),
+			action: t("Explore web solutions", "Explorer les solutions Web"),
+			href: official("solution_web/nom-de-domaine/"),
 		},
 	},
 	{
-		id: 'servers',
-		label: t('Servers', 'Serveurs'),
+		id: "servers",
+		label: t("Servers", "Serveurs"),
 		groups: [
 			{
-				title: t('Cloud infrastructure', 'Infrastructure cloud'),
+				title: t("Cloud infrastructure", "Infrastructure cloud"),
 				links: [
-					{ label: t('Cloud server in Tunisia', 'Serveur Cloud en Tunisie'), href: official('serveurs/serveur-cloud-en-tunisie/') },
-					{ label: 'VPS', href: official('serveurs/vps-virtual-private-server/') },
+					{
+						label: t(
+							"Cloud server in Tunisia",
+							"Serveur Cloud en Tunisie",
+						),
+						href: official("serveurs/serveur-cloud-en-tunisie/"),
+					},
+					{
+						label: "VPS",
+						href: official("serveurs/vps-virtual-private-server/"),
+					},
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('Cloud & VPS', 'Cloud & VPS'),
-			title: t('Infrastructure that scales with you', 'Une infrastructure qui évolue avec vous'),
-			description: t('Choose the resources and control your workloads need.', 'Choisissez les ressources et le niveau de contrôle adaptés à vos charges.'),
-			action: t('Explore servers', 'Explorer les serveurs'),
-			href: official('serveurs/serveur-cloud-en-tunisie/'),
+			eyebrow: t("Cloud & VPS", "Cloud & VPS"),
+			title: t(
+				"Infrastructure that scales with you",
+				"Une infrastructure qui évolue avec vous",
+			),
+			description: t(
+				"Choose the resources and control your workloads need.",
+				"Choisissez les ressources et le niveau de contrôle adaptés à vos charges.",
+			),
+			action: t("Explore servers", "Explorer les serveurs"),
+			href: official("serveurs/serveur-cloud-en-tunisie/"),
 		},
 	},
 	{
-		id: 'paas',
-		label: 'PaaS',
+		id: "paas",
+		label: "PaaS",
 		groups: [
 			{
-				title: t('Applications', 'Applications'),
+				title: t("Applications", "Applications"),
 				links: [
-					{ label: 'J2EE Tomcat', href: official('paas/j2ee-tomcat/') },
-					{ label: 'GlassFish HA', href: official('paas/glassfish-3-ha/') },
-					{ label: t('Web & MySQL HA', 'Serveur Web & MySQL HA'), href: official('paas/serveur-web-mysql-ha/') },
+					{
+						label: "J2EE Tomcat",
+						href: official("paas/j2ee-tomcat/"),
+					},
+					{
+						label: "GlassFish HA",
+						href: official("paas/glassfish-3-ha/"),
+					},
+					{
+						label: t("Web & MySQL HA", "Serveur Web & MySQL HA"),
+						href: official("paas/serveur-web-mysql-ha/"),
+					},
 				],
 			},
 			{
-				title: t('Databases', 'Bases de données'),
+				title: t("Databases", "Bases de données"),
 				links: [
-					{ label: 'MongoDB HA', href: official('paas/mongodb-ha/') },
-					{ label: 'MySQL HA', href: official('paas/mysql-ha/') },
-					{ label: 'PostgreSQL HA', href: official('paas/postgresql-ha/') },
-					{ label: 'Redis', href: official('paas/redis/') },
+					{ label: "MongoDB HA", href: official("paas/mongodb-ha/") },
+					{ label: "MySQL HA", href: official("paas/mysql-ha/") },
+					{
+						label: "PostgreSQL HA",
+						href: official("paas/postgresql-ha/"),
+					},
+					{ label: "Redis", href: official("paas/redis/") },
 				],
 			},
 			{
-				title: t('E-commerce & CMS', 'E-commerce & CMS'),
+				title: t("E-commerce & CMS", "E-commerce & CMS"),
 				links: [
-					{ label: 'Joomla', href: official('paas/joomla/') },
-					{ label: 'Magento HA', href: official('paas/magento-ha/') },
-					{ label: 'PrestaShop', href: official('paas/prestashop/') },
-					{ label: 'Drupal HA', href: official('paas/drupal-ha/') },
+					{ label: "Joomla", href: official("paas/joomla/") },
+					{ label: "Magento HA", href: official("paas/magento-ha/") },
+					{ label: "PrestaShop", href: official("paas/prestashop/") },
+					{ label: "Drupal HA", href: official("paas/drupal-ha/") },
 				],
 			},
 			{
-				title: 'DevOps',
+				title: "DevOps",
 				links: [
-					{ label: 'Ansible', href: official('paas/ansible-2/') },
-					{ label: 'Grafana', href: official('paas/grafana/') },
-					{ label: 'Jenkins', href: official('paas/jenkins/') },
+					{ label: "Ansible", href: official("paas/ansible-2/") },
+					{ label: "Grafana", href: official("paas/grafana/") },
+					{ label: "Jenkins", href: official("paas/jenkins/") },
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('Platform as a Service', 'Plateforme en tant que service'),
-			title: t('Ship applications with confidence', 'Déployez vos applications en toute confiance'),
-			description: t('Managed platforms for apps, data and the tools your teams rely on.', 'Des plateformes managées pour vos applications, vos données et vos outils.'),
-			action: t('Explore PaaS', 'Explorer le PaaS'),
-			href: official('paas/j2ee-tomcat/'),
+			eyebrow: t(
+				"Platform as a Service",
+				"Plateforme en tant que service",
+			),
+			title: t(
+				"Ship applications with confidence",
+				"Déployez vos applications en toute confiance",
+			),
+			description: t(
+				"Managed platforms for apps, data and the tools your teams rely on.",
+				"Des plateformes managées pour vos applications, vos données et vos outils.",
+			),
+			action: t("Explore PaaS", "Explorer le PaaS"),
+			href: official("paas/j2ee-tomcat/"),
 		},
 	},
 	{
-		id: 'backup',
-		label: t('Backup', 'Sauvegarde'),
+		id: "backup",
+		label: t("Backup", "Sauvegarde"),
 		groups: [
 			{
-				title: t('Resilience & recovery', 'Résilience & reprise'),
+				title: t("Resilience & recovery", "Résilience & reprise"),
 				links: [
-					{ label: 'Disaster Recovery as a Service', href: official('draas/') },
-					{ label: t('Migration services', 'Services de migration'), href: official('migration/') },
+					{
+						label: "Disaster Recovery as a Service",
+						href: official("draas/"),
+					},
+					{
+						label: t("Migration services", "Services de migration"),
+						href: official("migration/"),
+					},
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('Business continuity', 'Continuité d’activité'),
-			title: t('Stay ready for the unexpected', 'Restez prêt face aux imprévus'),
-			description: t('Plan recovery and migration with infrastructure specialists.', 'Préparez la reprise et la migration avec des spécialistes de l’infrastructure.'),
-			action: t('Explore recovery services', 'Explorer les solutions de reprise'),
-			href: official('draas/'),
+			eyebrow: t("Business continuity", "Continuité d’activité"),
+			title: t(
+				"Stay ready for the unexpected",
+				"Restez prêt face aux imprévus",
+			),
+			description: t(
+				"Plan recovery and migration with infrastructure specialists.",
+				"Préparez la reprise et la migration avec des spécialistes de l’infrastructure.",
+			),
+			action: t(
+				"Explore recovery services",
+				"Explorer les solutions de reprise",
+			),
+			href: official("draas/"),
 		},
 	},
 	{
-		id: 'security',
-		label: t('Security', 'Sécurité'),
+		id: "security",
+		label: t("Security", "Sécurité"),
 		groups: [
 			{
-				title: t('Protect your infrastructure', 'Protégez votre infrastructure'),
+				title: t(
+					"Protect your infrastructure",
+					"Protégez votre infrastructure",
+				),
 				links: [
-					{ label: 'Anti-virus', href: official('securite_safozi/anti-virus/') },
-					{ label: 'Application Control', href: official('securite_safozi/application-control/') },
-					{ label: t('SSL certificates', 'Certificats SSL'), href: official('securite_safozi/certificats-ssl/') },
-					{ label: 'Intrusion Protection', href: official('securite_safozi/intrusion-protection/') },
+					{
+						label: "Anti-virus",
+						href: official("securite_safozi/anti-virus/"),
+					},
+					{
+						label: "Application Control",
+						href: official("securite_safozi/application-control/"),
+					},
+					{
+						label: t("SSL certificates", "Certificats SSL"),
+						href: official("securite_safozi/certificats-ssl/"),
+					},
+					{
+						label: "Intrusion Protection",
+						href: official("securite_safozi/intrusion-protection/"),
+					},
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('Security services', 'Services de sécurité'),
-			title: t('Protection built into your stack', 'La protection intégrée à votre infrastructure'),
-			description: t('Add practical security controls to your services and applications.', 'Ajoutez des protections concrètes à vos services et applications.'),
-			action: t('Explore security', 'Explorer les solutions de sécurité'),
-			href: official('securite_safozi/anti-virus/'),
+			eyebrow: t("Security services", "Services de sécurité"),
+			title: t(
+				"Protection built into your stack",
+				"La protection intégrée à votre infrastructure",
+			),
+			description: t(
+				"Add practical security controls to your services and applications.",
+				"Ajoutez des protections concrètes à vos services et applications.",
+			),
+			action: t("Explore security", "Explorer les solutions de sécurité"),
+			href: official("securite_safozi/anti-virus/"),
 		},
 	},
 	{
-		id: 'programs',
-		label: t('Programs', 'Programmes'),
+		id: "programs",
+		label: t("Programs", "Programmes"),
 		groups: [
 			{
-				title: t('Grow with SAFOZi', 'Grandissez avec SAFOZi'),
+				title: t("Grow with SAFOZi", "Grandissez avec SAFOZi"),
 				links: [
-					{ label: t('Developer pack', 'Pack développeurs'), href: official('programme/pack-developpeurs/') },
-					{ label: 'Start-up pack', href: official('programme/pack-start-up/') },
+					{
+						label: t("Developer pack", "Pack développeurs"),
+						href: official("programme/pack-developpeurs/"),
+					},
+					{
+						label: "Start-up pack",
+						href: official("programme/pack-start-up/"),
+					},
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('Dedicated programs', 'Programmes dédiés'),
-			title: t('The right start for your next idea', 'Le bon départ pour votre prochain projet'),
-			description: t('Explore offers designed for developers and early-stage teams.', 'Découvrez des offres conçues pour les développeurs et les jeunes entreprises.'),
-			action: t('Explore programs', 'Explorer les programmes'),
-			href: official('programme/pack-developpeurs/'),
+			eyebrow: t("Dedicated programs", "Programmes dédiés"),
+			title: t(
+				"The right start for your next idea",
+				"Le bon départ pour votre prochain projet",
+			),
+			description: t(
+				"Explore offers designed for developers and early-stage teams.",
+				"Découvrez des offres conçues pour les développeurs et les jeunes entreprises.",
+			),
+			action: t("Explore programs", "Explorer les programmes"),
+			href: official("programme/pack-developpeurs/"),
 		},
 	},
 	{
-		id: 'services',
-		label: t('Professional services', 'Service Pro'),
+		id: "services",
+		label: t("Professional services", "Service Pro"),
 		groups: [
 			{
-				title: t('Expertise & operations', 'Expertise & opérations'),
+				title: t("Expertise & operations", "Expertise & opérations"),
 				links: [
-					{ label: 'Consulting', href: official('service_pro/consulting/') },
-					{ label: t('Training', 'Formations'), href: official('service_pro/formations/') },
-					{ label: t('Managed services & monitoring', 'Infogérance & monitoring'), href: official('service_pro/infogerance-et-monitoring/') },
+					{
+						label: "Consulting",
+						href: official("service_pro/consulting/"),
+					},
+					{
+						label: t("Training", "Formations"),
+						href: official("service_pro/formations/"),
+					},
+					{
+						label: t(
+							"Managed services & monitoring",
+							"Infogérance & monitoring",
+						),
+						href: official(
+							"service_pro/infogerance-et-monitoring/",
+						),
+					},
 				],
 			},
 			{
-				title: t('Cloud services', 'Services Cloud'),
+				title: t("Cloud services", "Services Cloud"),
 				links: [
-					{ label: 'Private Cloud', href: official('service_pro/private-cloud/') },
-					{ label: 'Disaster Recovery as a Service', href: official('draas/') },
-					{ label: t('Migration services', 'Services de migration'), href: official('migration/') },
+					{
+						label: "Private Cloud",
+						href: official("service_pro/private-cloud/"),
+					},
+					{
+						label: "Disaster Recovery as a Service",
+						href: official("draas/"),
+					},
+					{
+						label: t("Migration services", "Services de migration"),
+						href: official("migration/"),
+					},
 				],
 			},
 		],
 		feature: {
-			eyebrow: t('A team by your side', 'Une équipe à vos côtés'),
-			title: t('Expert support for complex work', 'Un accompagnement expert pour vos projets'),
-			description: t('Get help designing, operating and evolving your cloud infrastructure.', 'Faites-vous accompagner pour concevoir, exploiter et faire évoluer votre infrastructure.'),
-			action: t('Explore professional services', 'Explorer les services professionnels'),
-			href: official('service_pro/consulting/'),
+			eyebrow: t("A team by your side", "Une équipe à vos côtés"),
+			title: t(
+				"Expert support for complex work",
+				"Un accompagnement expert pour vos projets",
+			),
+			description: t(
+				"Get help designing, operating and evolving your cloud infrastructure.",
+				"Faites-vous accompagner pour concevoir, exploiter et faire évoluer votre infrastructure.",
+			),
+			action: t(
+				"Explore professional services",
+				"Explorer les services professionnels",
+			),
+			href: official("service_pro/consulting/"),
 		},
 	},
 ];
 
-const blogLabel = t('Blog', 'Blog');
-const navLabel = t('Primary navigation', 'Navigation principale');
+const blogLabel = t("Blog", "Blog");
+const navLabel = t("Primary navigation", "Navigation principale");
 ---
 
-{variant === 'desktop' ? (
+{variant === "desktop" ? (
 	<div class="mega-menu-root relative">
-		<nav class="flex items-center justify-center gap-0.5" aria-label={navLabel}>
+		<nav
+			class="flex items-center justify-center gap-0.5"
+			aria-label={navLabel}
+		>
 			{menus.map((menu) => (
 				<button
 					type="button"
@@ -223,13 +376,24 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 					class="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary focus-visible:text-text-primary"
 				>
 					{menu.label}
-					<svg aria-hidden="true" viewBox="0 0 16 16" class="size-3.5 transition-transform">
-						<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 16 16"
+						class="size-3.5 transition-transform"
+					>
+						<path
+							d="m4 6 4 4 4-4"
+							fill="none"
+							stroke="currentColor"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="1.5"
+						/>
 					</svg>
 				</button>
 			))}
 			<a
-				href={`${homeHref}#blog`}
+				href={`${homeHref}blog`}
 				class="whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
 			>
 				{blogLabel}
@@ -258,8 +422,19 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 												class="group flex items-center justify-between gap-2 rounded-md px-2 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary"
 											>
 												{link.label}
-												<svg aria-hidden="true" viewBox="0 0 16 16" class="size-3.5 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand">
-													<path d="M3.5 8h9m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+												<svg
+													aria-hidden="true"
+													viewBox="0 0 16 16"
+													class="size-3.5 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand"
+												>
+													<path
+														d="M3.5 8h9m-4-4 4 4-4 4"
+														fill="none"
+														stroke="currentColor"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														stroke-width="1.5"
+													/>
 												</svg>
 											</a>
 										</li>
@@ -271,13 +446,60 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 
 					<aside class="flex flex-col rounded-xl bg-infrastructure p-5 text-white sm:p-6">
 						<div class="mb-5 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-white/5">
-							<svg aria-hidden="true" viewBox="0 0 260 112" class="h-full w-full">
-								<path d="M52 56h46m64 0h46M98 56l32-32m0 32 32 32m-32-32 32-32m-32 32-32 32" fill="none" stroke="#38BDF8" stroke-opacity=".7" stroke-width="1.5" />
-								<rect x="98" y="40" width="64" height="32" rx="8" fill="#0F2342" stroke="#38BDF8" stroke-width="1.5" />
-								<circle cx="42" cy="56" r="10" fill="#0F2342" stroke="#38BDF8" stroke-width="1.5" />
-								<circle cx="218" cy="56" r="10" fill="#0F2342" stroke="#38BDF8" stroke-width="1.5" />
-								<circle cx="130" cy="20" r="8" fill="#0F2342" stroke="#38BDF8" stroke-width="1.5" />
-								<circle cx="130" cy="92" r="8" fill="#0F2342" stroke="#38BDF8" stroke-width="1.5" />
+							<svg
+								aria-hidden="true"
+								viewBox="0 0 260 112"
+								class="h-full w-full"
+							>
+								<path
+									d="M52 56h46m64 0h46M98 56l32-32m0 32 32 32m-32-32 32-32m-32 32-32 32"
+									fill="none"
+									stroke="#38BDF8"
+									stroke-opacity=".7"
+									stroke-width="1.5"
+								/>
+								<rect
+									x="98"
+									y="40"
+									width="64"
+									height="32"
+									rx="8"
+									fill="#0F2342"
+									stroke="#38BDF8"
+									stroke-width="1.5"
+								/>
+								<circle
+									cx="42"
+									cy="56"
+									r="10"
+									fill="#0F2342"
+									stroke="#38BDF8"
+									stroke-width="1.5"
+								/>
+								<circle
+									cx="218"
+									cy="56"
+									r="10"
+									fill="#0F2342"
+									stroke="#38BDF8"
+									stroke-width="1.5"
+								/>
+								<circle
+									cx="130"
+									cy="20"
+									r="8"
+									fill="#0F2342"
+									stroke="#38BDF8"
+									stroke-width="1.5"
+								/>
+								<circle
+									cx="130"
+									cy="92"
+									r="8"
+									fill="#0F2342"
+									stroke="#38BDF8"
+									stroke-width="1.5"
+								/>
 								<circle cx="98" cy="24" r="6" fill="#38BDF8" />
 								<circle cx="162" cy="88" r="6" fill="#38BDF8" />
 							</svg>
@@ -309,8 +531,19 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 			<details class="mobile-mega-group rounded-lg">
 				<summary class="mobile-mega-summary flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-subtle hover:text-text-primary">
 					{menu.label}
-					<svg aria-hidden="true" viewBox="0 0 16 16" class="size-4 shrink-0 transition-transform">
-						<path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 16 16"
+						class="size-4 shrink-0 transition-transform"
+					>
+						<path
+							d="m4 6 4 4 4-4"
+							fill="none"
+							stroke="currentColor"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="1.5"
+						/>
 					</svg>
 				</summary>
 				<div class="grid gap-4 px-3 pb-3 pt-1">
@@ -352,17 +585,17 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 )}
 
 <script>
-	const root = document.querySelector<HTMLElement>('.mega-menu-root');
+	const root = document.querySelector<HTMLElement>(".mega-menu-root");
 
 	if (root) {
 		const triggers = Array.from(
-			root.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]'),
+			root.querySelectorAll<HTMLButtonElement>("[data-menu-trigger]"),
 		);
 		const panels = Array.from(
-			root.querySelectorAll<HTMLElement>('[data-menu-panel]'),
+			root.querySelectorAll<HTMLElement>("[data-menu-panel]"),
 		);
 		let activeId: string | null = null;
-		let openedBy: 'hover' | 'focus' | 'click' | 'keyboard' | null = null;
+		let openedBy: "hover" | "focus" | "click" | "keyboard" | null = null;
 		let closeTimer: number | undefined;
 		let pointerActivation = false;
 		let suppressFocusOpen = false;
@@ -375,10 +608,10 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 		const closeMenu = (restoreFocus = false) => {
 			clearCloseTimer();
 			triggers.forEach((trigger) => {
-				trigger.setAttribute('aria-expanded', 'false');
-				trigger.removeAttribute('data-active');
+				trigger.setAttribute("aria-expanded", "false");
+				trigger.removeAttribute("data-active");
 			});
-			panels.forEach((panel) => panel.classList.add('hidden'));
+			panels.forEach((panel) => panel.classList.add("hidden"));
 			const previousTrigger = triggers.find(
 				(trigger) => trigger.dataset.menuTrigger === activeId,
 			);
@@ -393,25 +626,28 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 
 		const openMenu = (
 			id: string,
-			source: 'hover' | 'focus' | 'click' | 'keyboard',
+			source: "hover" | "focus" | "click" | "keyboard",
 		) => {
 			clearCloseTimer();
 			activeId = id;
 			openedBy = source;
 			triggers.forEach((trigger) => {
 				const isActive = trigger.dataset.menuTrigger === id;
-				trigger.setAttribute('aria-expanded', String(isActive));
-				if (isActive) trigger.setAttribute('data-active', '');
-				else trigger.removeAttribute('data-active');
+				trigger.setAttribute("aria-expanded", String(isActive));
+				if (isActive) trigger.setAttribute("data-active", "");
+				else trigger.removeAttribute("data-active");
 			});
 			panels.forEach((panel) => {
-				panel.classList.toggle('hidden', panel.dataset.menuPanel !== id);
+				panel.classList.toggle(
+					"hidden",
+					panel.dataset.menuPanel !== id,
+				);
 			});
 		};
 
-		root.addEventListener('pointerenter', clearCloseTimer);
-		root.addEventListener('pointerleave', (event) => {
-			if (event.pointerType === 'mouse' && activeId) {
+		root.addEventListener("pointerenter", clearCloseTimer);
+		root.addEventListener("pointerleave", (event) => {
+			if (event.pointerType === "mouse" && activeId) {
 				closeTimer = window.setTimeout(closeMenu, 200);
 			}
 		});
@@ -420,48 +656,55 @@ const navLabel = t('Primary navigation', 'Navigation principale');
 			const id = trigger.dataset.menuTrigger;
 			if (!id) return;
 
-			trigger.addEventListener('pointerenter', (event) => {
-				if (event.pointerType === 'mouse') openMenu(id, 'hover');
+			trigger.addEventListener("pointerenter", (event) => {
+				if (event.pointerType === "mouse") openMenu(id, "hover");
 			});
-			trigger.addEventListener('pointerdown', () => {
+			trigger.addEventListener("pointerdown", () => {
 				pointerActivation = true;
 				window.setTimeout(() => {
 					pointerActivation = false;
 				});
 			});
-			trigger.addEventListener('focus', () => {
-				if (!pointerActivation && !suppressFocusOpen) openMenu(id, 'focus');
+			trigger.addEventListener("focus", () => {
+				if (!pointerActivation && !suppressFocusOpen)
+					openMenu(id, "focus");
 			});
-			trigger.addEventListener('click', (event) => {
+			trigger.addEventListener("click", (event) => {
 				if (event.detail === 0) {
-					openMenu(id, 'keyboard');
-				} else if (activeId === id && openedBy === 'click') {
+					openMenu(id, "keyboard");
+				} else if (activeId === id && openedBy === "click") {
 					closeMenu();
 				} else {
-					openMenu(id, 'click');
+					openMenu(id, "click");
 				}
 			});
 		});
 
-		root.addEventListener('focusout', (event) => {
-			if (event.relatedTarget instanceof Node && root.contains(event.relatedTarget)) {
+		root.addEventListener("focusout", (event) => {
+			if (
+				event.relatedTarget instanceof Node &&
+				root.contains(event.relatedTarget)
+			) {
 				return;
 			}
 			window.setTimeout(() => {
-				if (!root.contains(document.activeElement) && !root.matches(':hover')) {
+				if (
+					!root.contains(document.activeElement) &&
+					!root.matches(":hover")
+				) {
 					closeMenu();
 				}
 			});
 		});
 
-		document.addEventListener('pointerdown', (event) => {
+		document.addEventListener("pointerdown", (event) => {
 			if (event.target instanceof Node && !root.contains(event.target)) {
 				closeMenu();
 			}
 		});
 
-		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && activeId) {
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && activeId) {
 				event.preventDefault();
 				closeMenu(true);
 			}
