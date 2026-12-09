@@ -1,0 +1,118 @@
+---
+import type { Locale } from '../types';
+import { getFeaturesCopy } from '../const';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getFeaturesCopy(locale);
+---
+
+<section
+	aria-labelledby="features-heading"
+	class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8 lg:pb-32"
+>
+	<!-- Intro: split heading / summary -->
+	<div class="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-12">
+		<h2 id="features-heading" class="text-3xl font-bold leading-tight tracking-tight text-text-primary sm:text-4xl">
+			{copy.heading}
+		</h2>
+		<p class="max-w-lg text-base leading-7 text-text-secondary lg:justify-self-end">
+			{copy.description}
+		</p>
+	</div>
+
+	<div class="mt-16 grid gap-20 sm:mt-20 sm:gap-24">
+		{copy.features.map((feature, index) => (
+			<article aria-labelledby={`feature-${feature.id}`}>
+				<header class="max-w-2xl">
+					<p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+						0{index + 1} · {feature.label}
+					</p>
+					<h3 id={`feature-${feature.id}`} class="mt-3 text-2xl font-bold leading-snug tracking-tight text-text-primary sm:text-3xl">
+						{feature.title}
+					</h3>
+					<p class="mt-3 text-base leading-7 text-text-secondary">{feature.description}</p>
+				</header>
+
+				<div class="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
+					<!-- Framed 1:1 media -->
+					<div class="rounded-xl border border-border bg-subtle p-2.5 sm:p-3">
+						<div class="relative aspect-square overflow-hidden rounded-lg border border-border bg-infrastructure">
+							{feature.imageSrc ? (
+								<img
+									src={feature.imageSrc}
+									alt={feature.imageAlt}
+									width="800"
+									height="800"
+									loading="lazy"
+									decoding="async"
+									class="size-full object-cover"
+								/>
+							) : (
+								<div class="size-full" role="img" aria-label={feature.imageAlt}>
+									<div class="feature-grid absolute inset-0" aria-hidden="true"></div>
+									<div class="relative flex size-full flex-col items-center justify-center gap-2 p-4 text-center">
+										<span class="rounded border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200">
+											{copy.imagePlaceholder} · 1:1
+										</span>
+										<code class="text-[0.7rem] text-brand-highlight">public/{feature.imageFile}</code>
+									</div>
+								</div>
+							)}
+						</div>
+					</div>
+
+					<!-- Points + CTAs -->
+					<div>
+						<ul class="grid gap-5">
+							{feature.points.map((point) => (
+								<li class="flex gap-3">
+									<svg viewBox="0 0 16 16" class="mt-1 size-4 shrink-0 text-brand" fill="none" aria-hidden="true">
+										<path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+									<div>
+										<p class="text-sm font-semibold text-text-primary sm:text-base">{point.title}</p>
+										{point.text && (
+											<p class="mt-1 text-sm leading-6 text-text-secondary">{point.text}</p>
+										)}
+									</div>
+								</li>
+							))}
+						</ul>
+
+						{feature.ctas.length > 0 && (
+							<div class="mt-8 flex flex-wrap items-center gap-3">
+								{feature.ctas.map((cta) => (
+									<a
+										href={cta.href}
+										class:list={[
+											'inline-flex min-h-10 items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors',
+											cta.primary
+												? 'bg-brand text-on-brand hover:bg-brand-hover'
+												: 'border border-border bg-surface text-text-primary hover:bg-subtle',
+										]}
+									>
+										{cta.label}
+										<span aria-hidden="true">→</span>
+									</a>
+								))}
+							</div>
+						)}
+					</div>
+				</div>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.feature-grid {
+		background-image:
+			linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+		background-size: 32px 32px;
+	}
+</style>
