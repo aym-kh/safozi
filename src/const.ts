@@ -1,4 +1,4 @@
-import type { HeroStep, Locale, TrustLogo } from "./types";
+import type { Feature, HeroStep, Locale, TrustLogo } from "./types";
 
 export const getHeroCopy = (locale: Locale) =>
 	locale === "fr"
@@ -204,5 +204,163 @@ export const getTrustCopy = (locale: Locale) => {
 			role: t("Lead Dev", "Développeur principal"),
 			company: t("MAAK CORP SUARL", "MAAK CORP SUARL"),
 		},
+	};
+};
+
+export const getFeaturesCopy = (locale: Locale) => {
+	const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
+	const site = "https://safozi.com";
+	const shop = "https://secure.safozi.com/";
+
+	const features: Feature[] = [
+		{
+			id: "platform",
+			label: t("Platform", "Plateforme"),
+			title: t(
+				"Performance, security and uptime, built in",
+				"Performance, sécurité et disponibilité, nativement",
+			),
+			description: t(
+				"Everything you need to run production workloads on a fully redundant cloud platform.",
+				"Tout ce qu’il faut pour exécuter vos charges de production sur une plateforme cloud totalement redondante.",
+			),
+			points: [
+				{
+					title: t("High performance", "Hautes performances"),
+					text: t(
+						"One of the most advanced 200 Gbit networks in the world, with Anycast support and extended DDoS protection.",
+						"L’un des réseaux 200 Gbit les plus avancés au monde, avec support Anycast et protection étendue contre les attaques DDoS.",
+					),
+				},
+				{
+					title: t("99.98% availability", "Disponibilité de 99,98 %"),
+					text: t(
+						"Full hardware and network redundancy backs our availability guarantee.",
+						"Une redondance complète du matériel et du réseau soutient notre garantie de disponibilité.",
+					),
+				},
+				{
+					title: t("Secure infrastructure", "Infrastructure sécurisée"),
+					text: t(
+						"Certified datacenters with advanced protection against fire and intrusion.",
+						"Des datacenters certifiés, protégés contre les incendies et les intrusions.",
+					),
+				},
+				{
+					title: t("Instant activation", "Activation instantanée"),
+					text: t(
+						"Your order is activated automatically, whatever your online payment method.",
+						"Votre commande est activée automatiquement, quel que soit votre mode de paiement en ligne.",
+					),
+				},
+				{
+					title: t("7/7 support", "Support 7j/7"),
+					text: t(
+						"Our in-house support team handles any technical issue, seven days a week.",
+						"Notre équipe de support interne répond à toute difficulté technique, sept jours sur sept.",
+					),
+				},
+				{
+					title: t("Total automation", "Automatisation totale"),
+					text: t(
+						"Manage, extend and automate your products from one intuitive system.",
+						"Gérez, étendez et automatisez vos produits depuis un système intuitif.",
+					),
+				},
+			],
+			ctas: [{ label: t("Explore plans", "Découvrir les offres"), href: shop, primary: true }],
+			imageAlt: t("Cloud platform preview", "Aperçu de la plateforme cloud"),
+			imageFile: "features/platform.webp",
+			imageSrc: "/features/platform.webp",
+		},
+		{
+			id: "redundancy",
+			label: t("Redundancy", "Redondance"),
+			title: t("Redundant infrastructure, maximum availability", "Une infrastructure redondante, une disponibilité maximale"),
+			description: t(
+				"All our datacenters are Tier 3 or 4 certified. Our main locations also offer advanced features, colocation and custom deployment options for business-critical services.",
+				"Tous nos centres de données sont certifiés Tier 3 ou 4. Nos emplacements principaux offrent aussi des fonctionnalités avancées, de la colocation et des déploiements personnalisés pour les services stratégiques.",
+			),
+			points: [
+				{ title: t("Redundant network", "Réseau redondant") },
+				{ title: t("Dual power supply, systematically", "Double alimentation systématique") },
+				{ title: t("200 kVA minimum per UPS", "Minimum de 200 kVA par onduleur") },
+				{ title: t("Generators with 48-hour initial autonomy", "Générateurs avec autonomie initiale de 48 heures") },
+				{ title: t("On-site support technicians 7/7", "Techniciens de support sur place 7j/7") },
+			],
+			ctas: [],
+			imageAlt: t("Redundant infrastructure diagram", "Schéma de l’infrastructure redondante"),
+			imageFile: "features/redundancy.webp",
+			imageSrc: "/features/redundancy.webp",
+		},
+		{
+			id: "datacenters",
+			label: t("Datacenters", "Datacenters"),
+			title: t("12 datacenters on a 200 Gbit global network", "12 datacenters sur un réseau global de 200 Gbit"),
+			description: t(
+				"Choose the location of your future cloud server across 12 datacenters, including 2 in Tunisia, each with different premium features.",
+				"Choisissez l’emplacement de votre futur serveur cloud parmi 12 datacenters, dont 2 en Tunisie, avec différentes fonctionnalités premium.",
+			),
+			points: [
+				{ title: t("12 datacenters", "12 datacenters") },
+				{ title: t("2 locations in Tunisia", "2 emplacements en Tunisie") },
+				{ title: t("A global 200 Gbit network", "Un réseau global de 200 Gbit") },
+			],
+			ctas: [{ label: t("Choose a location", "Choisir un emplacement"), href: shop }],
+			imageAlt: t("World map of SAFOZi datacenters", "Carte mondiale des datacenters SAFOZi"),
+			imageFile: "features/datacenters.webp",
+			imageSrc: "/features/datacenters.webp",
+		},
+		{
+			id: "marketplace",
+			label: "Marketplace",
+			title: t("Deploy your applications on an HA-Ready infrastructure", "Déployez vos applications sur une infrastructure HA-Ready"),
+			description: t(
+				"Built for developers who want to host pre-installed applications on a highly available, scalable platform.",
+				"Pensé pour les développeurs qui veulent héberger des applications pré-installées sur une plateforme hautement disponible et scalable.",
+			),
+			points: [
+				{ title: "WordPress" },
+				{ title: "Magento" },
+				{ title: "Joomla!" },
+				{ title: "PrestaShop" },
+				{ title: "Drupal" },
+			],
+			ctas: [{ label: t("Visit our marketplace", "Visiter notre marketplace"), href: shop }],
+			imageAlt: t("Application marketplace preview", "Aperçu de la marketplace d’applications"),
+			imageFile: "features/marketplace.webp",
+			imageSrc: "/features/marketplace.webp",
+		},
+		{
+			id: "draas-migration",
+			label: t("DRaaS & Migration", "DRaaS et migration"),
+			title: t("Keep your services running, whatever happens", "Assurez la continuité de vos services, quoi qu’il arrive"),
+			description: t(
+				"Server migration, replication and disaster recovery: ensure the continuity of your services with our infrastructure and cloud solutions.",
+				"Migration de serveurs, réplication et Disaster Recovery : assurez la continuité de vos services avec nos solutions d’infrastructure et de cloud.",
+			),
+			points: [
+				{ title: t("Server migration", "Migration de serveurs") },
+				{ title: t("Replication", "Réplication") },
+				{ title: "Disaster Recovery" },
+			],
+			ctas: [
+				{ label: "Migration", href: site },
+				{ label: "DRaaS", href: site, primary: true },
+			],
+			imageAlt: t("Migration and disaster recovery preview", "Aperçu de la migration et de la reprise après sinistre"),
+			imageFile: "features/draas_migration.webp",
+			imageSrc: "/features/draas_migration.webp",
+		},
+	];
+
+	return {
+		heading: t("Premium cloud platform since 2012", "Plateforme cloud premium depuis 2012"),
+		description: t(
+			"Host your applications on our fully redundant cloud platform with very high performance, and benefit from its security and advanced features.",
+			"Hébergez vos applications sur notre plateforme cloud totalement redondante, très haute performance, et bénéficiez de sa sécurité et de ses fonctionnalités avancées.",
+		),
+		imagePlaceholder: t("Image slot", "Emplacement image"),
+		features,
 	};
 };
